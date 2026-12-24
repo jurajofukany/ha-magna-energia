@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Magna Energia iPortal - prihlásenie",
+        "description": "Zadaj rovnaké prihlasovacie údaje ako na https://iportal.magna-energia.sk/ (login je zvyčajne číslo zákazníka).",
+        "data": {
+          "username": "Login",
+          "password": "Heslo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Magna Energia iPortal - obnoviť prihlásenie",
+        "description": "Heslo pre {username} už nefunguje. Zadaj nové heslo.",
+        "data": {
+          "password": "Heslo"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nesprávny login alebo heslo.",
+      "cannot_connect": "Nepodarilo sa spojiť s portálom Magna Energia."
+    },
+    "abort": {
+      "already_configured": "Toto konto je už nastavené.",
+      "reauth_successful": "Prihlásenie bolo úspešne obnovené."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Magna Energia iPortal - nastavenia",
+        "description": "Portál dopĺňa dáta raz denne, takže častejšie sťahovanie len znovu číta tie isté čísla.",
+        "data": {
+          "scan_interval": "Interval sťahovania (hodiny)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "day_rano_vecer": {
+        "name": "Ráno / Večer (posledný deň)"
+      },
+      "day_dopoludnie": {
+        "name": "Dopoludnie (posledný deň)"
+      },
+      "day_popoludnie": {
+        "name": "Popoludnie (posledný deň)"
+      },
+      "day_noc": {
+        "name": "Noc (posledný deň)"
+      },
+      "day_total": {
+        "name": "Spolu (posledný deň)"
+      },
+      "month_rano_vecer": {
+        "name": "Ráno / Večer (mesiac)"
+      },
+      "month_dopoludnie": {
+        "name": "Dopoludnie (mesiac)"
+      },
+      "month_popoludnie": {
+        "name": "Popoludnie (mesiac)"
+      },
+      "month_noc": {
+        "name": "Noc (mesiac)"
+      },
+      "month_total": {
+        "name": "Spolu (mesiac)"
+      },
+      "month_cost": {
+        "name": "Náklady podľa portálu (mesiac)"
+      },
+      "month_distribution_cost": {
+        "name": "Distribúcia (mesiac)"
+      },
+      "month_total_cost": {
+        "name": "Náklady spolu s distribúciou (mesiac)"
+      },
+      "month_fixed_fees": {
+        "name": "Fixné poplatky (mesiac)"
+      },
+      "month_total_with_fixed": {
+        "name": "Odber celkom s fixnými poplatkami (mesiac)"
+      },
+      "prev_month_total": {
+        "name": "Spolu (minulý mesiac)"
+      },
+      "prev_month_cost": {
+        "name": "Náklady podľa portálu (minulý mesiac)"
+      },
+      "prev_month_distribution_cost": {
+        "name": "Distribúcia (minulý mesiac)"
+      },
+      "prev_month_total_cost": {
+        "name": "Náklady spolu s distribúciou (minulý mesiac)"
+      },
+      "prev_month_fixed_fees": {
+        "name": "Fixné poplatky (minulý mesiac)"
+      },
+      "prev_month_total_with_fixed": {
+        "name": "Odber celkom s fixnými poplatkami (minulý mesiac)"
+      },
+      "day_settled_date": {
+        "name": "Posledný zúčtovaný deň"
+      },
+      "peak_max_power": {
+        "name": "Maximálny výkon (tento mesiac)"
+      },
+      "peak_max_power_at": {
+        "name": "Čas maximálneho výkonu (tento mesiac)"
+      }
+    }
+  }
+}

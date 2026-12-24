@@ -1,0 +1,269 @@
+# Lovelace – Magna Energia iPortal (English)
+#
+# Settings → Dashboards → (your dashboard) → ⋮ → Raw configuration editor, then paste the
+# `views:` section. Entity IDs match a fresh installation with Home Assistant set to English;
+# if yours differ, check them in Developer tools → States. Native cards only.
+
+views:
+  - title: Magna Energia
+    path: magna-energia
+    icon: mdi:transmission-tower
+    type: sections
+    max_columns: 3
+    sections:
+
+      # ── GRID IMPORT ──
+      - type: grid
+        cards:
+          - type: heading
+            heading: Grid import
+            heading_style: title
+            icon: mdi:transmission-tower-import
+
+          - type: glance
+            show_name: true
+            show_state: true
+            columns: 3
+            entities:
+              - entity: sensor.magna_energia_consumption_grid_import_last_settled_day
+                name: Settled day
+                icon: mdi:calendar-check
+              - entity: sensor.magna_energia_consumption_grid_import_total_last_settled_day
+                name: Day total
+                icon: mdi:sigma
+              - entity: sensor.magna_energia_consumption_grid_import_total_month
+                name: Total (month)
+                icon: mdi:calendar-month
+              - entity: sensor.magna_energia_consumption_grid_import_portal_cost_month
+                name: Energy excl. VAT
+                icon: mdi:currency-eur
+              - entity: sensor.magna_energia_consumption_grid_import_peak_power_this_month
+                name: Peak power
+                icon: mdi:flash
+              - entity: sensor.magna_energia_consumption_grid_import_peak_power_time_this_month
+                name: Peak time
+                icon: mdi:clock-alert-outline
+
+          - type: entities
+            title: 4T bands – settled day
+            state_color: false
+            entities:
+              - entity: sensor.magna_energia_consumption_grid_import_night_last_settled_day
+                name: Night (22–06)
+                icon: mdi:weather-night
+              - entity: sensor.magna_energia_consumption_grid_import_morning_evening_last_settled_day
+                name: Morning / Evening (06–09, 19–22)
+                icon: mdi:weather-sunset
+              - entity: sensor.magna_energia_consumption_grid_import_late_morning_last_settled_day
+                name: Late morning (09–13)
+                icon: mdi:weather-partly-cloudy
+              - entity: sensor.magna_energia_consumption_grid_import_afternoon_last_settled_day
+                name: Afternoon (13–19)
+                icon: mdi:weather-sunny
+              - type: divider
+              - entity: sensor.magna_energia_consumption_grid_import_last_settled_day
+                name: Date of this day
+                icon: mdi:calendar-check
+
+          - type: entities
+            title: 4T bands – this month
+            entities:
+              - entity: sensor.magna_energia_consumption_grid_import_night_month
+                name: Night
+                icon: mdi:weather-night
+              - entity: sensor.magna_energia_consumption_grid_import_morning_evening_month
+                name: Morning / Evening
+                icon: mdi:weather-sunset
+              - entity: sensor.magna_energia_consumption_grid_import_late_morning_month
+                name: Late morning
+                icon: mdi:weather-partly-cloudy
+              - entity: sensor.magna_energia_consumption_grid_import_afternoon_month
+                name: Afternoon
+                icon: mdi:weather-sunny
+              - type: divider
+              - entity: sensor.magna_energia_consumption_grid_import_total_month
+                name: Total
+                icon: mdi:sigma
+              - entity: sensor.magna_energia_consumption_grid_import_portal_cost_month
+                name: Energy (excl. VAT)
+                icon: mdi:currency-eur
+              - entity: sensor.magna_energia_consumption_grid_import_distribution_month
+                name: Distribution (calculated)
+                icon: mdi:transmission-tower
+              - entity: sensor.magna_energia_consumption_grid_import_cost_including_distribution_month
+                name: Cost incl. distribution (incl. VAT)
+                icon: mdi:cash-multiple
+              - entity: sensor.magna_energia_consumption_grid_import_fixed_fees_month
+                name: Fixed fees (incl. VAT)
+                icon: mdi:receipt-text-outline
+              - entity: sensor.magna_energia_consumption_grid_import_total_cost_including_fixed_fees_month
+                name: Total cost incl. fixed fees
+                icon: mdi:cash-register
+
+          - type: entities
+            title: Previous month (closed)
+            entities:
+              - entity: sensor.magna_energia_consumption_grid_import_total_previous_month
+                name: Total
+                icon: mdi:sigma
+              - entity: sensor.magna_energia_consumption_grid_import_portal_cost_previous_month
+                name: Energy (excl. VAT)
+                icon: mdi:currency-eur
+              - entity: sensor.magna_energia_consumption_grid_import_distribution_previous_month
+                name: Distribution (calculated)
+                icon: mdi:transmission-tower
+              - entity: sensor.magna_energia_consumption_grid_import_cost_including_distribution_previous_month
+                name: Cost incl. distribution (incl. VAT)
+                icon: mdi:cash-multiple
+              - entity: sensor.magna_energia_consumption_grid_import_fixed_fees_previous_month
+                name: Fixed fees (incl. VAT)
+                icon: mdi:receipt-text-outline
+              - entity: sensor.magna_energia_consumption_grid_import_total_cost_including_fixed_fees_previous_month
+                name: Total cost incl. fixed fees
+                icon: mdi:cash-register
+
+          - type: statistics-graph
+            title: Consumption by day (4T bands)
+            period: day
+            chart_type: bar
+            days_to_show: 30
+            stat_types:
+              - change
+            entities:
+              - entity: magna:spotreba_noc
+                name: Night
+              - entity: magna:spotreba_rano_vecer
+                name: Morning / Evening
+              - entity: magna:spotreba_dopoludnie
+                name: Late morning
+              - entity: magna:spotreba_popoludnie
+                name: Afternoon
+
+          - type: statistics-graph
+            title: Consumption by month
+            period: month
+            chart_type: bar
+            days_to_show: 92  # the default 30 days would show at most 2 months
+            stat_types:
+              - change
+            entities:
+              - entity: magna:spotreba_total
+                name: Total
+
+      # ── SURPLUS PRODUCTION ──
+      - type: grid
+        cards:
+          - type: heading
+            heading: Surplus production
+            heading_style: title
+            icon: mdi:solar-power-variant
+
+          - type: glance
+            columns: 3
+            entities:
+              - entity: sensor.magna_energia_surplus_production_last_settled_day
+                name: Settled day
+                icon: mdi:calendar-check
+              - entity: sensor.magna_energia_surplus_production_total_last_settled_day
+                name: Day total
+                icon: mdi:sigma
+              - entity: sensor.magna_energia_surplus_production_total_month
+                name: Total (month)
+                icon: mdi:calendar-month
+              - entity: sensor.magna_energia_surplus_production_peak_power_this_month
+                name: Peak power
+                icon: mdi:flash
+              - entity: sensor.magna_energia_surplus_production_peak_power_time_this_month
+                name: Peak time
+                icon: mdi:clock-alert-outline
+
+          - type: entities
+            title: 4T bands – this month
+            entities:
+              - entity: sensor.magna_energia_surplus_production_night_month
+                name: Night
+                icon: mdi:weather-night
+              - entity: sensor.magna_energia_surplus_production_morning_evening_month
+                name: Morning / Evening
+                icon: mdi:weather-sunset
+              - entity: sensor.magna_energia_surplus_production_late_morning_month
+                name: Late morning
+                icon: mdi:weather-partly-cloudy
+              - entity: sensor.magna_energia_surplus_production_afternoon_month
+                name: Afternoon
+                icon: mdi:weather-sunny
+              - type: divider
+              - entity: sensor.magna_energia_surplus_production_total_month
+                name: Total (this month)
+                icon: mdi:sigma
+              - entity: sensor.magna_energia_surplus_production_total_previous_month
+                name: Total (previous month)
+                icon: mdi:sigma
+
+          - type: statistics-graph
+            title: Surplus by day (4T bands)
+            period: day
+            chart_type: bar
+            days_to_show: 30
+            stat_types:
+              - change
+            entities:
+              - entity: magna:vyroba_noc
+                name: Night
+              - entity: magna:vyroba_rano_vecer
+                name: Morning / Evening
+              - entity: magna:vyroba_dopoludnie
+                name: Late morning
+              - entity: magna:vyroba_popoludnie
+                name: Afternoon
+
+          - type: statistics-graph
+            title: Surplus by month
+            period: month
+            chart_type: bar
+            days_to_show: 92  # the default 30 days would show at most 2 months
+            stat_types:
+              - change
+            entities:
+              - entity: magna:vyroba_total
+                name: Total
+
+      # ── ENERGY LENDING + ABOUT THE DATA ──
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energy lending (returned electricity)
+            heading_style: title
+            icon: mdi:hand-coin-outline
+
+          - type: glance
+            columns: 2
+            entities:
+              - entity: sensor.magna_energia_energy_lending_returned_electricity_last_settled_day
+                name: Settled day
+                icon: mdi:calendar-check
+              - entity: sensor.magna_energia_energy_lending_returned_electricity_total_month
+                name: Total (month)
+                icon: mdi:calendar-month
+
+          - type: statistics-graph
+            title: Energy lending by month
+            period: month
+            chart_type: bar
+            days_to_show: 92  # the default 30 days would show at most 2 months
+            stat_types:
+              - change
+            entities:
+              - entity: magna:pozicovna_total
+                name: Total
+
+          - type: markdown
+            content: >
+              **About the data:** iPortal is a billing portal, not telemetry. It only provides
+              daily and monthly totals and settles each day with a delay. The
+              **"(last settled day)"** sensors therefore show the most recent settled day
+              (see "Settled day"), not today. Energy lending is usually 0 until invoicing.
+
+
+              The **by day / by month** charts use the long-term statistics `magna:*`, which the
+              integration fills with whole months and corrects retroactively.

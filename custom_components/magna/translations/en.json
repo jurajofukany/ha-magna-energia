@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Magna Energia iPortal - login",
+        "description": "Enter the same credentials you use at https://iportal.magna-energia.sk/ (the login is usually your customer number).",
+        "data": {
+          "username": "Login",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Magna Energia iPortal - reauthenticate",
+        "description": "The password for {username} no longer works. Enter a new one.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid login or password.",
+      "cannot_connect": "Could not connect to the Magna Energia portal."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Magna Energia iPortal - options",
+        "description": "The portal settles its data once a day, so polling more often just re-reads the same numbers.",
+        "data": {
+          "scan_interval": "Polling interval (hours)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "day_rano_vecer": {
+        "name": "Morning / Evening (last settled day)"
+      },
+      "day_dopoludnie": {
+        "name": "Late morning (last settled day)"
+      },
+      "day_popoludnie": {
+        "name": "Afternoon (last settled day)"
+      },
+      "day_noc": {
+        "name": "Night (last settled day)"
+      },
+      "day_total": {
+        "name": "Total (last settled day)"
+      },
+      "month_rano_vecer": {
+        "name": "Morning / Evening (month)"
+      },
+      "month_dopoludnie": {
+        "name": "Late morning (month)"
+      },
+      "month_popoludnie": {
+        "name": "Afternoon (month)"
+      },
+      "month_noc": {
+        "name": "Night (month)"
+      },
+      "month_total": {
+        "name": "Total (month)"
+      },
+      "month_cost": {
+        "name": "Portal cost (month)"
+      },
+      "month_distribution_cost": {
+        "name": "Distribution (month)"
+      },
+      "month_total_cost": {
+        "name": "Cost including distribution (month)"
+      },
+      "month_fixed_fees": {
+        "name": "Fixed fees (month)"
+      },
+      "month_total_with_fixed": {
+        "name": "Total cost including fixed fees (month)"
+      },
+      "prev_month_total": {
+        "name": "Total (previous month)"
+      },
+      "prev_month_cost": {
+        "name": "Portal cost (previous month)"
+      },
+      "prev_month_distribution_cost": {
+        "name": "Distribution (previous month)"
+      },
+      "prev_month_total_cost": {
+        "name": "Cost including distribution (previous month)"
+      },
+      "prev_month_fixed_fees": {
+        "name": "Fixed fees (previous month)"
+      },
+      "prev_month_total_with_fixed": {
+        "name": "Total cost including fixed fees (previous month)"
+      },
+      "day_settled_date": {
+        "name": "Last settled day"
+      },
+      "peak_max_power": {
+        "name": "Peak power (this month)"
+      },
+      "peak_max_power_at": {
+        "name": "Peak power time (this month)"
+      }
+    }
+  }
+}
